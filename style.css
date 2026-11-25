@@ -1,18 +1,18 @@
 :root {
   color-scheme: dark;
-  --canvas: #101010;
-  --sidebar: #0c0c0c;
-  --surface: #1b1b1b;
-  --raised: #242424;
-  --hover: #2c2c2c;
-  --border: #333;
-  --text: #ececec;
-  --muted: #ababab;
-  --quiet: #898989;
-  --focus: #a8c7fa;
+  --canvas: #0b0d14;
+  --sidebar: #11141f;
+  --surface: #1a1e31;
+  --raised: #242b43;
+  --hover: #2d3852;
+  --border: #323a53;
+  --text: #eff0fb;
+  --muted: #aeb1c6;
+  --quiet: #a1a6bd;
+  --focus: #c1cbff;
   --side: 232px;
   --ease: cubic-bezier(.25, 1, .5, 1);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, Inter, Geist, "Segoe UI", sans-serif;
   font-size: 15px;
   line-height: 1.7;
   font-synthesis: none;
@@ -32,7 +32,7 @@ code { font-family: "Cascadia Code", Consolas, monospace; font-size: .9em; overf
 [hidden] { display: none !important; }
 .svg-library { position: absolute; width: 0; height: 0; overflow: hidden; }
 .icon { width: 20px; height: 20px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
-::selection { background: #52677c; color: #fff; }
+::selection { background: #4b548e; color: #fff; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .skip { position: fixed; top: -70px; left: 20px; z-index: 200; background: #ededed; color: #111; padding: 10px 16px; border-radius: 10px; }
 .skip:focus { top: 12px; }
@@ -158,10 +158,6 @@ h2 { font-size: 26px; }
 .image-dialog > p { font-size: 10px; color: #999; text-align: center; margin-top: 12px; }
 .toast { position: fixed; z-index: 200; left: calc((100% + var(--side)) / 2); bottom: 24px; width: max-content; max-width: calc(100vw - 32px); background: #282828; color: var(--text); border: 1px solid #4b4b4b; border-radius: 12px; padding: 11px 17px; box-shadow: 0 7px 30px #0005; font-size: 12px; opacity: 0; transform: translate(-50%, 9px); pointer-events: none; transition: opacity 180ms var(--ease), transform 200ms var(--ease); }
 .toast.visible { opacity: 1; transform: translate(-50%, 0); }
-/* One tactile response across native links, buttons and disclosures. */
-:is(a[href], button:not(.drawer-shade), summary) { -webkit-user-select: none; user-select: none; cursor: pointer; transform: translateZ(0); filter: brightness(1); will-change: transform; transition: transform 200ms var(--ease), filter 200ms var(--ease), box-shadow 200ms var(--ease), background-color 200ms var(--ease), opacity 200ms var(--ease); }
-@media (hover: hover) and (pointer: fine) { :is(a[href], button:not(.drawer-shade), summary):not(:disabled):hover { transform: translateZ(0) scale(1.018); filter: brightness(1.05); transition-duration: 180ms; } }
-:is(a[href], button:not(.drawer-shade), summary):not(:disabled):active { transform: translateZ(0) scale(.97); filter: brightness(.96); transition-duration: 150ms; }
 :is(a[href], button, summary):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; box-shadow: 0 0 0 4px #a8c7fa1a; }
 .zoom-trigger:focus-visible { outline-offset: -3px; box-shadow: inset 0 0 0 4px #a8c7fa1a; }
 :disabled { cursor: not-allowed; opacity: .45; transform: none; filter: none; }
@@ -255,4 +251,4 @@ h2 { font-size: 26px; }
   .image-dialog { width: calc(100vw - 22px); padding-inline: 8px; }
 }
 @media (max-width: 359px) { #main { padding-inline: 17px; } .topbar { padding-inline: 9px; } .topbar-title { font-size: 11px; } .button.compact { padding-inline: 10px; font-size: 9px; } .topbar .open-menu { width: 35px; flex-basis: 35px; } h1 { font-size: 25px; } .hero-lead { font-size: 29px; } .hero-actions { gap: 8px; } .button { padding-inline: 12px; font-size: 10px; } .download-panel .button { font-size: 10px; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } :is(a[href], button:not(.drawer-shade), summary) { transform: none !important; will-change: auto; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }

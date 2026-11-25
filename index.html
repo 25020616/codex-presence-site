@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101010">
+  <meta name="theme-color" content="#0b0d14">
   <meta name="color-scheme" content="dark">
   <title>Codex Presence — Hoạt động Codex trên Discord</title>
   <meta name="description" content="Tiện ích Windows của Gia Huy để chia sẻ hoạt động Codex desktop lên Discord Rich Presence. Tải ứng dụng, xem mã nguồn và hướng dẫn sử dụng.">
@@ -15,11 +15,11 @@
   <meta property="og:url" content="https://codexpresence.giahuydevtrai.online/">
   <meta property="og:image" content="https://codexpresence.giahuydevtrai.online/assets/codex-presence.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=presence-1">
+  <link rel="stylesheet" href="style.css?v=presence-2">
   <script src="site.js?v=presence-1" defer></script>
 
-  <link rel="stylesheet" href="spatial.css?v=1">
-  <script src="spatial.js?v=1" defer></script>
+  <link rel="stylesheet" href="spatial.css?v=2">
+  <script src="spatial.js?v=2" defer></script>
 </head>
 <body class="presence-site">
   <a class="skip" href="#main">Đến nội dung chính</a>
@@ -47,11 +47,11 @@
       <button class="icon-button close-menu" type="button" aria-label="Đóng điều hướng"><svg class="icon"><use href="#i-close"/></svg></button>
     </div>
     <p class="sidebar-caption">Khám phá ứng dụng</p>
-    <nav class="main-nav" aria-label="Điều hướng chính">
-      <a class="nav-link" href="#overview" aria-current="location"><svg class="icon"><use href="#i-home"/></svg><span>Tổng quan</span></a>
-      <a class="nav-link" href="#setup"><svg class="icon"><use href="#i-book"/></svg><span>Hướng dẫn</span></a>
-      <a class="nav-link" href="#download"><svg class="icon"><use href="#i-download"/></svg><span>Bản tải</span></a>
-      <a class="nav-link" href="#faq"><svg class="icon"><use href="#i-help"/></svg><span>Câu hỏi thường gặp</span></a>
+    <nav class="main-nav" data-motion-dock data-motion-dock-radius="70" aria-label="Điều hướng chính">
+      <a class="nav-link" data-motion-dock-item href="#overview" aria-current="location"><svg class="icon"><use href="#i-home"/></svg><span>Tổng quan</span></a>
+      <a class="nav-link" data-motion-dock-item href="#setup"><svg class="icon"><use href="#i-book"/></svg><span>Hướng dẫn</span></a>
+      <a class="nav-link" data-motion-dock-item href="#download"><svg class="icon"><use href="#i-download"/></svg><span>Bản tải</span></a>
+      <a class="nav-link" data-motion-dock-item href="#faq"><svg class="icon"><use href="#i-help"/></svg><span>Câu hỏi thường gặp</span></a>
     </nav>
     <div class="sidebar-bottom">
       <a class="sidebar-external" href="https://github.com/25020616/codex-presence" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg>Mã nguồn<svg class="icon external"><use href="#i-external"/></svg></a>
@@ -62,7 +62,7 @@
   <div class="workspace">
     <header class="topbar">
       <div class="topbar-start"><button class="icon-button open-menu" type="button" aria-label="Mở điều hướng" aria-expanded="false" aria-controls="navigation"><svg class="icon"><use href="#i-menu"/></svg></button><a class="topbar-title" href="#overview">Codex Presence</a><span class="topbar-divider">/</span><span class="topbar-context">Project workspace</span></div>
-      <div class="topbar-actions"><a class="icon-button source-button" href="https://github.com/25020616/codex-presence" target="_blank" rel="noopener" aria-label="Mở mã nguồn GitHub"><svg class="icon"><use href="#i-github"/></svg></a><a class="button primary compact" href="https://github.com/25020616/codex-presence/releases/download/build-2026.11.20/CodexPresence-Windows-x64.zip" download><svg class="icon"><use href="#i-download"/></svg><span>Tải cho Windows</span></a></div>
+      <div class="topbar-actions" data-motion-dock><a class="icon-button source-button" data-motion-dock-item href="https://github.com/25020616/codex-presence" target="_blank" rel="noopener" aria-label="Mở mã nguồn GitHub"><svg class="icon"><use href="#i-github"/></svg></a><a class="button primary compact" data-motion-dock-item href="https://github.com/25020616/codex-presence/releases/download/build-2026.11.20/CodexPresence-Windows-x64.zip" download><svg class="icon"><use href="#i-download"/></svg><span>Tải cho Windows</span></a></div>
     </header>
 
     <main id="main" tabindex="-1">
@@ -81,7 +81,7 @@
 
       <section class="section setup-section" id="setup" aria-labelledby="setup-title">
         <div class="section-heading"><p class="eyebrow">Bắt đầu sử dụng</p><h2 id="setup-title">Tải về. Mở lên. Kết nối.</h2></div>
-        <div class="setup-grid"><ol class="steps"><li><span class="step-number" aria-hidden="true">1</span><div><h3>Tải và giải nén</h3><p>Tải gói ZIP, giải nén vào một thư mục có quyền ghi. Giữ thông báo giấy phép đi kèm.</p></div></li><li><span class="step-number" aria-hidden="true">2</span><div><h3>Mở hai ứng dụng desktop</h3><p>Đăng nhập Discord desktop, bật chia sẻ hoạt động và mở Codex desktop trên cùng tài khoản Windows.</p></div></li><li><span class="step-number" aria-hidden="true">3</span><div><h3>Chạy Codex Presence</h3><p>Mở <code>CodexDiscordPresence.exe</code>, bắt đầu một tác vụ Codex và đợi thẻ xem trước cập nhật.</p></div></li><li><span class="step-number" aria-hidden="true">4</span><div><h3>Chọn cách hiển thị</h3><p>Vào mục Hiển thị để chọn ảnh và thông tin. Dùng Tạm dừng khi muốn ngừng chia sẻ, hoặc Kết nối lại Discord khi cần.</p></div></li></ol><aside class="requirements" aria-labelledby="requirements-title"><h3 id="requirements-title">Cần có trên máy</h3><ul><li>Windows x64</li><li>.NET Framework 4.8</li><li>Codex desktop bản Microsoft Store</li><li>Discord desktop đã đăng nhập</li></ul><p>Chưa hỗ trợ Codex CLI hoặc Discord trên trình duyệt.</p><a class="inline-link" href="#download">Đến bản tải<svg class="icon"><use href="#i-arrow"/></svg></a></aside></div>
+        <div class="setup-grid"><ol class="steps"><li><span class="step-number" aria-hidden="true">1</span><div><h3>Tải và giải nén</h3><p>Tải gói ZIP, giải nén vào một thư mục có quyền ghi. Giữ thông báo giấy phép đi kèm.</p></div></li><li><span class="step-number" aria-hidden="true">2</span><div><h3>Mở hai ứng dụng desktop</h3><p>Đăng nhập Discord desktop, bật chia sẻ hoạt động và mở Codex desktop trên cùng tài khoản Windows.</p></div></li><li><span class="step-number" aria-hidden="true">3</span><div><h3>Chạy Codex Presence</h3><p>Mở <code>CodexDiscordPresence.exe</code>, bắt đầu một tác vụ Codex và đợi thẻ xem trước cập nhật.</p></div></li><li><span class="step-number" aria-hidden="true">4</span><div><h3>Chọn cách hiển thị</h3><p>Vào mục Hiển thị để chọn ảnh và thông tin. Dùng Tạm dừng khi muốn ngừng chia sẻ, hoặc Kết nối lại Discord khi cần.</p></div></li></ol><aside class="requirements" data-spotlight aria-labelledby="requirements-title"><h3 id="requirements-title">Cần có trên máy</h3><ul><li>Windows x64</li><li>.NET Framework 4.8</li><li>Codex desktop bản Microsoft Store</li><li>Discord desktop đã đăng nhập</li></ul><p>Chưa hỗ trợ Codex CLI hoặc Discord trên trình duyệt.</p><a class="inline-link" href="#download">Đến bản tải<svg class="icon"><use href="#i-arrow"/></svg></a></aside></div>
       </section>
 
       <section class="section download-section" id="download" aria-labelledby="download-title">
