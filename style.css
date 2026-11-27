@@ -1,15 +1,15 @@
 :root {
   color-scheme: dark;
-  --canvas: #0b0d14;
-  --sidebar: #11141f;
-  --surface: #1a1e31;
-  --raised: #242b43;
-  --hover: #2d3852;
-  --border: #323a53;
-  --text: #eff0fb;
-  --muted: #aeb1c6;
-  --quiet: #a1a6bd;
-  --focus: #c1cbff;
+  --canvas: #080c15;
+  --sidebar: #0e1523;
+  --surface: #121a2a;
+  --raised: #1c2940;
+  --hover: #243553;
+  --border: #2c3b55;
+  --text: #edf3ff;
+  --muted: #adbbd0;
+  --quiet: #a1afc5;
+  --focus: #a9d5ff;
   --side: 232px;
   --ease: cubic-bezier(.25, 1, .5, 1);
   font-family: -apple-system, BlinkMacSystemFont, Inter, Geist, "Segoe UI", sans-serif;

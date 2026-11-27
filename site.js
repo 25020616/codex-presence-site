@@ -1,5 +1,27 @@
 'use strict';
 (() => {
+  const isVietnamese = document.documentElement.lang === 'vi';
+  const strings = isVietnamese ? {
+    openNavigation: 'Mở điều hướng',
+    closeNavigation: 'Đóng điều hướng',
+    copySuccess: 'Đã sao chép SHA-256',
+    copyFailure: 'Chưa thể sao chép. Bạn có thể chọn mã SHA-256 trên trang để sao chép trực tiếp.'
+  } : {
+    openNavigation: 'Open navigation',
+    closeNavigation: 'Close navigation',
+    copySuccess: 'SHA-256 copied',
+    copyFailure: 'Could not copy the checksum. Select the SHA-256 value on this page to copy it manually.'
+  };
+  const requestedLanguage = new URLSearchParams(location.search).get('lang');
+  if ((requestedLanguage === 'vi' && !isVietnamese) || (requestedLanguage === 'en' && isVietnamese)) {
+    const next = new URL(requestedLanguage === 'vi' ? 'vi.html' : './', location.href);
+    next.search = location.search;
+    next.searchParams.delete('lang');
+    next.hash = location.hash;
+    location.replace(next);
+    return;
+  }
+
   const body = document.body;
   const sidebar = document.querySelector('#navigation');
   const workspace = document.querySelector('.workspace');
@@ -12,6 +34,7 @@
   const toast = document.querySelector('.toast');
   const navLinks = [...document.querySelectorAll('.main-nav a')];
   const sections = [...document.querySelectorAll('main > .section')];
+  const languageLinks = [...document.querySelectorAll('.language-link')];
   let toastTimer;
   let copyTimer;
 
@@ -22,7 +45,7 @@
     workspace.inert = open;
     shade.hidden = !open;
     opener.setAttribute('aria-expanded', String(open));
-    opener.setAttribute('aria-label', open ? 'Đóng điều hướng' : 'Mở điều hướng');
+    opener.setAttribute('aria-label', open ? strings.closeNavigation : strings.openNavigation);
     if (open) closer.focus();
     else if (returnFocus) opener.focus();
   }
@@ -61,18 +84,24 @@
       else link.removeAttribute('aria-current');
     });
   }
+  function updateLanguageLinks() {
+    const hash = sections.some(section => '#' + section.id === location.hash) ? location.hash : '';
+    languageLinks.forEach(link => { link.hash = hash; });
+  }
   const visibleSections = new Map();
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => visibleSections.set(entry.target.id, entry.isIntersecting));
-    const current = sections.find(section => visibleSections.get(section.id));
+    const current = sections.findLast(section => visibleSections.get(section.id));
     if (current) markSection(current.id);
   }, {rootMargin: '-15% 0px -55% 0px', threshold: 0});
   sections.forEach(section => observer.observe(section));
   addEventListener('hashchange', () => {
     const id = location.hash.slice(1);
     if (sections.some(section => section.id === id)) markSection(id);
+    updateLanguageLinks();
   });
   if (location.hash) markSection(location.hash.slice(1));
+  updateLanguageLinks();
 
   function showMessage(text) {
     clearTimeout(toastTimer);
@@ -84,12 +113,12 @@
   copyButton.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(document.querySelector('.checksum').textContent.trim());
-      showMessage('Đã sao chép SHA-256');
+      showMessage(strings.copySuccess);
       clearTimeout(copyTimer);
       copyButton.querySelector('use').setAttribute('href', '#i-check');
       copyTimer = setTimeout(() => copyButton.querySelector('use').setAttribute('href', '#i-copy'), 2300);
     } catch {
-      showMessage('Chưa thể sao chép. Bạn có thể chọn mã SHA-256 trên trang để sao chép trực tiếp.');
+      showMessage(strings.copyFailure);
     }
   });
 

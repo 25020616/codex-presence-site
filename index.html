@@ -1,28 +1,32 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0d14">
+  <meta name="theme-color" content="#080c15">
   <meta name="color-scheme" content="dark">
-  <title>Codex Presence — Hoạt động Codex trên Discord</title>
-  <meta name="description" content="Tiện ích Windows của Gia Huy để chia sẻ hoạt động Codex desktop lên Discord Rich Presence. Tải ứng dụng, xem mã nguồn và hướng dẫn sử dụng.">
+  <title>Codex Presence — See your Codex activity on Discord</title>
+  <meta name="description" content="A Windows utility by Gia Huy that shares Codex desktop activity through Discord Rich Presence. Download the app, read the setup guide, and browse the source.">
   <link rel="canonical" href="https://codexpresence.giahuydevtrai.online/">
-  <meta property="og:title" content="Codex Presence — Hoạt động Codex trên Discord">
-  <meta property="og:description" content="Một tiện ích Windows, gọn và vừa đủ dùng. Tải Codex Presence, xem giao diện thật và bắt đầu sử dụng.">
+  <link rel="alternate" hreflang="en" href="https://codexpresence.giahuydevtrai.online/">
+  <link rel="alternate" hreflang="vi" href="https://codexpresence.giahuydevtrai.online/vi.html">
+  <link rel="alternate" hreflang="x-default" href="https://codexpresence.giahuydevtrai.online/">
+  <meta property="og:locale:alternate" content="vi_VN">
+  <meta property="og:title" content="Codex Presence — See your Codex activity on Discord">
+  <meta property="og:description" content="Share Codex desktop activity on Discord. Preview the Windows app, download the latest build, and get started.">
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="vi_VN">
+  <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://codexpresence.giahuydevtrai.online/">
   <meta property="og:image" content="https://codexpresence.giahuydevtrai.online/assets/codex-presence.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=presence-2">
-  <script src="site.js?v=presence-1" defer></script>
+  <link rel="stylesheet" href="style.css?v=presence-3">
+  <script src="site.js?v=presence-2" defer></script>
 
-  <link rel="stylesheet" href="spatial.css?v=2">
+  <link rel="stylesheet" href="spatial.css?v=3">
   <script src="spatial.js?v=2" defer></script>
 </head>
 <body class="presence-site">
-  <a class="skip" href="#main">Đến nội dung chính</a>
+  <a class="skip" href="#main">Skip to content</a>
   <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m5 7 5 5-5 5m8 0h6"/></symbol>
     <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-8h6v8"/></symbol>
@@ -40,65 +44,70 @@
     <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4 1-4-2-6-2m12 5v-4a3.5 3.5 0 0 0-1-3c3-.4 6-1.5 6-6a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.3s-1-.4-3.4 1.3a11.8 11.8 0 0 0-6.2 0C6.6 2 5.6 2.4 5.6 2.4a4.4 4.4 0 0 0-.1 3.3A4.7 4.7 0 0 0 4.2 9c0 4.5 3 5.6 6 6a3.5 3.5 0 0 0-1 3v4"/></symbol>
   </svg>
 
-  <button class="drawer-shade" type="button" aria-label="Đóng điều hướng" tabindex="-1" hidden></button>
-  <aside class="sidebar" id="navigation" aria-label="Điều hướng Codex Presence">
+  <button class="drawer-shade" type="button" aria-label="Close navigation" tabindex="-1" hidden></button>
+  <aside class="sidebar" id="navigation" aria-label="Codex Presence navigation">
     <div class="sidebar-brand">
-      <a class="brand" href="#overview" aria-label="Codex Presence, tổng quan"><span class="app-logo"><svg class="icon"><use href="#i-terminal"/></svg></span><span>Codex Presence<small>Một dự án của Gia Huy</small></span></a>
-      <button class="icon-button close-menu" type="button" aria-label="Đóng điều hướng"><svg class="icon"><use href="#i-close"/></svg></button>
+      <a class="brand" href="#overview" aria-label="Codex Presence, overview"><span class="app-logo"><svg class="icon"><use href="#i-terminal"/></svg></span><span>Codex Presence<small>A project by Gia Huy</small></span></a>
+      <button class="icon-button close-menu" type="button" aria-label="Close navigation"><svg class="icon"><use href="#i-close"/></svg></button>
     </div>
-    <p class="sidebar-caption">Khám phá ứng dụng</p>
-    <nav class="main-nav" data-motion-dock data-motion-dock-radius="70" aria-label="Điều hướng chính">
-      <a class="nav-link" data-motion-dock-item href="#overview" aria-current="location"><svg class="icon"><use href="#i-home"/></svg><span>Tổng quan</span></a>
-      <a class="nav-link" data-motion-dock-item href="#setup"><svg class="icon"><use href="#i-book"/></svg><span>Hướng dẫn</span></a>
-      <a class="nav-link" data-motion-dock-item href="#download"><svg class="icon"><use href="#i-download"/></svg><span>Bản tải</span></a>
-      <a class="nav-link" data-motion-dock-item href="#faq"><svg class="icon"><use href="#i-help"/></svg><span>Câu hỏi thường gặp</span></a>
+    <p class="sidebar-caption">Explore the app</p>
+    <nav class="main-nav" data-motion-dock data-motion-dock-radius="70" aria-label="Main navigation">
+      <a class="nav-link" data-motion-dock-item href="#overview" aria-current="location"><svg class="icon"><use href="#i-home"/></svg><span>Overview</span></a>
+      <a class="nav-link" data-motion-dock-item href="#setup"><svg class="icon"><use href="#i-book"/></svg><span>Setup</span></a>
+      <a class="nav-link" data-motion-dock-item href="#download"><svg class="icon"><use href="#i-download"/></svg><span>Download</span></a>
+      <a class="nav-link" data-motion-dock-item href="#faq"><svg class="icon"><use href="#i-help"/></svg><span>FAQ</span></a>
     </nav>
     <div class="sidebar-bottom">
-      <a class="sidebar-external" href="https://github.com/25020616/codex-presence" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg>Mã nguồn<svg class="icon external"><use href="#i-external"/></svg></a>
-      <a class="portfolio-link" href="https://giahuydevtrai.online/"><span class="owner-avatar">GH</span><span>Gia Huy<small>Về portfolio của mình</small></span><svg class="icon external"><use href="#i-external"/></svg></a>
+      <a class="sidebar-external" href="https://github.com/25020616/codex-presence" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg>Source code<svg class="icon external"><use href="#i-external"/></svg></a>
+      <a class="portfolio-link" href="https://giahuydevtrai.online/"><span class="owner-avatar">GH</span><span>Gia Huy<small>View my portfolio</small></span><svg class="icon external"><use href="#i-external"/></svg></a>
     </div>
   </aside>
 
   <div class="workspace">
     <header class="topbar">
-      <div class="topbar-start"><button class="icon-button open-menu" type="button" aria-label="Mở điều hướng" aria-expanded="false" aria-controls="navigation"><svg class="icon"><use href="#i-menu"/></svg></button><a class="topbar-title" href="#overview">Codex Presence</a><span class="topbar-divider">/</span><span class="topbar-context">Project workspace</span></div>
-      <div class="topbar-actions" data-motion-dock><a class="icon-button source-button" data-motion-dock-item href="https://github.com/25020616/codex-presence" target="_blank" rel="noopener" aria-label="Mở mã nguồn GitHub"><svg class="icon"><use href="#i-github"/></svg></a><a class="button primary compact" data-motion-dock-item href="https://github.com/25020616/codex-presence/releases/download/build-2026.11.20/CodexPresence-Windows-x64.zip" download><svg class="icon"><use href="#i-download"/></svg><span>Tải cho Windows</span></a></div>
+      <div class="topbar-start"><button class="icon-button open-menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation"><svg class="icon"><use href="#i-menu"/></svg></button><a class="topbar-title" href="#overview">Codex Presence</a><span class="topbar-divider">/</span><span class="topbar-context">Project workspace</span></div>
+      <div class="topbar-actions" data-motion-dock>
+        <nav class="language-switch" aria-label="Language">
+          <a class="language-link" href="./" hreflang="en" lang="en" aria-label="English" aria-current="page">EN</a>
+          <a class="language-link" href="vi.html" hreflang="vi" lang="vi" aria-label="Tiếng Việt">VI</a>
+        </nav>
+        <a class="icon-button source-button" data-motion-dock-item href="https://github.com/25020616/codex-presence" target="_blank" rel="noopener" aria-label="Open the GitHub repository"><svg class="icon"><use href="#i-github"/></svg></a><a class="button primary compact" data-motion-dock-item aria-label="Download for Windows" href="https://github.com/25020616/codex-presence/releases/download/build-2026.11.20/CodexPresence-Windows-x64.zip" download><svg class="icon"><use href="#i-download"/></svg><span class="download-label">Download for Windows</span><span class="download-label-short" aria-hidden="true">Download</span></a></div>
     </header>
 
     <main id="main" tabindex="-1">
       <section class="overview section" id="overview" aria-labelledby="product-title">
         <div class="spatial-stage" data-sticker-stage>
-        <div class="product-heading"><span class="app-logo large"><svg class="icon"><use href="#i-terminal"/></svg></span><div><p class="eyebrow">Codex desktop × Discord</p><h1 id="product-title">Codex Presence</h1></div></div>
-        <p class="hero-lead">Hoạt động Codex của bạn,<br>ngay trên Discord.</p>
-        <p class="hero-description">Một tiện ích Windows để chia sẻ trạng thái làm việc qua Discord Rich Presence. Xem trước thẻ, chọn cách hiển thị và tiếp tục công việc.</p>
-        <div class="actions hero-actions"><a class="button primary" href="https://github.com/25020616/codex-presence/releases/download/build-2026.11.20/CodexPresence-Windows-x64.zip" download><svg class="icon"><use href="#i-download"/></svg>Tải cho Windows</a><a class="button secondary" href="https://github.com/25020616/codex-presence" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg>Mã nguồn GitHub</a></div>
-        <p class="build-caption">Windows x64 · Portable · Build 20/11/2026</p>
+        <div class="product-heading"><span class="app-logo large surface-drift surface-drift-mark"><svg class="icon"><use href="#i-terminal"/></svg></span><div><p class="eyebrow">Codex desktop × Discord</p><h1 id="product-title" class="surface-drift">Codex Presence</h1></div></div>
+        <p class="hero-lead">Your Codex activity,<br><span class="surface-drift surface-drift-accent">right on Discord.</span></p>
+        <p class="hero-description">A Windows utility that shares your work status through Discord Rich Presence. Preview your card, choose what to show, and get back to work.</p>
+        <div class="actions hero-actions"><a class="button primary" href="https://github.com/25020616/codex-presence/releases/download/build-2026.11.20/CodexPresence-Windows-x64.zip" download><svg class="icon"><use href="#i-download"/></svg>Download for Windows</a><a class="button secondary" href="https://github.com/25020616/codex-presence" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg>GitHub source</a></div>
+        <p class="build-caption">Windows x64 · Portable · Build November 20, 2026</p>
         </div>
-        <figure class="screenshot"><div class="screenshot-bar"><span><svg class="icon"><use href="#i-terminal"/></svg>Codex Presence</span><span>Giao diện ứng dụng</span></div><button class="zoom-trigger" type="button" aria-label="Phóng lớn giao diện Codex Presence"><img src="assets/codex-presence.jpg" width="962" height="652" alt="Giao diện thật của Codex Presence với thẻ xem trước Discord, model, token và các nút tạm dừng, kết nối lại"><span class="zoom-label"><svg class="icon"><use href="#i-zoom"/></svg>Phóng lớn</span></button><figcaption>Ảnh chụp giao diện thật. Model, token và thời gian trong ảnh là dữ liệu ví dụ.</figcaption></figure>
-        <div class="features-heading"><p class="eyebrow">Trong ứng dụng</p><h2>Thông tin vừa đủ.</h2><p>Ứng dụng đọc sự kiện phiên Codex trên máy và suy ra hoạt động như đang suy nghĩ, viết code, đọc hoặc nghỉ.</p></div>
-        <ul class="features"><li><svg class="icon"><use href="#i-check"/></svg><div><h3>Xem trước trực tiếp</h3><p>Kiểm tra nội dung thẻ Discord ngay trong ứng dụng.</p></div></li><li><svg class="icon"><use href="#i-check"/></svg><div><h3>Tùy chỉnh hiển thị</h3><p>Bật hoặc ẩn model, chọn ảnh động hay ảnh tĩnh.</p></div></li><li><svg class="icon"><use href="#i-check"/></svg><div><h3>Theo dõi lượt xử lý</h3><p>Hiện token mới, cache và thời gian phiên.</p></div></li><li><svg class="icon"><use href="#i-check"/></svg><div><h3>Chủ động kết nối</h3><p>Tạm dừng, kết nối lại, thu gọn xuống khay và tùy chọn khởi động cùng Windows.</p></div></li></ul>
+        <figure class="screenshot"><div class="screenshot-bar"><span><svg class="icon"><use href="#i-terminal"/></svg>Codex Presence</span><span>App preview</span></div><button class="zoom-trigger" type="button" aria-label="Enlarge the Codex Presence screenshot"><img src="assets/codex-presence.jpg" width="962" height="652" alt="Codex Presence showing the Discord preview, model, token count, and controls to pause or reconnect"><span class="zoom-label"><svg class="icon"><use href="#i-zoom"/></svg>Enlarge</span></button><figcaption>Screenshot of the Windows app. The model, token counts, and time shown are examples.</figcaption></figure>
+        <div class="features-heading"><p class="eyebrow">Inside the app</p><h2>See what you're sharing.</h2><p>The app reads local Codex session events and uses them to infer when Codex is thinking, coding, reading, or idle.</p></div>
+        <ul class="features"><li><svg class="icon"><use href="#i-check"/></svg><div><h3>Live preview</h3><p>Check what your Discord card shows directly in the app.</p></div></li><li><svg class="icon"><use href="#i-check"/></svg><div><h3>Display settings</h3><p>Show or hide the model and choose animated or static artwork.</p></div></li><li><svg class="icon"><use href="#i-check"/></svg><div><h3>Session stats</h3><p>See fresh tokens, cached tokens, and session duration.</p></div></li><li><svg class="icon"><use href="#i-check"/></svg><div><h3>Connection controls</h3><p>Pause, reconnect, minimize to the tray, or launch with Windows.</p></div></li></ul>
       </section>
 
       <section class="section setup-section" id="setup" aria-labelledby="setup-title">
-        <div class="section-heading"><p class="eyebrow">Bắt đầu sử dụng</p><h2 id="setup-title">Tải về. Mở lên. Kết nối.</h2></div>
-        <div class="setup-grid"><ol class="steps"><li><span class="step-number" aria-hidden="true">1</span><div><h3>Tải và giải nén</h3><p>Tải gói ZIP, giải nén vào một thư mục có quyền ghi. Giữ thông báo giấy phép đi kèm.</p></div></li><li><span class="step-number" aria-hidden="true">2</span><div><h3>Mở hai ứng dụng desktop</h3><p>Đăng nhập Discord desktop, bật chia sẻ hoạt động và mở Codex desktop trên cùng tài khoản Windows.</p></div></li><li><span class="step-number" aria-hidden="true">3</span><div><h3>Chạy Codex Presence</h3><p>Mở <code>CodexDiscordPresence.exe</code>, bắt đầu một tác vụ Codex và đợi thẻ xem trước cập nhật.</p></div></li><li><span class="step-number" aria-hidden="true">4</span><div><h3>Chọn cách hiển thị</h3><p>Vào mục Hiển thị để chọn ảnh và thông tin. Dùng Tạm dừng khi muốn ngừng chia sẻ, hoặc Kết nối lại Discord khi cần.</p></div></li></ol><aside class="requirements" data-spotlight aria-labelledby="requirements-title"><h3 id="requirements-title">Cần có trên máy</h3><ul><li>Windows x64</li><li>.NET Framework 4.8</li><li>Codex desktop bản Microsoft Store</li><li>Discord desktop đã đăng nhập</li></ul><p>Chưa hỗ trợ Codex CLI hoặc Discord trên trình duyệt.</p><a class="inline-link" href="#download">Đến bản tải<svg class="icon"><use href="#i-arrow"/></svg></a></aside></div>
+        <div class="section-heading"><p class="eyebrow">Getting started</p><h2 id="setup-title">Download. Open. Connect.</h2></div>
+        <div class="setup-grid"><ol class="steps"><li><span class="step-number" aria-hidden="true">1</span><div><h3>Download and extract</h3><p>Download the ZIP and extract it to a folder you can write to. Keep the included license notices.</p></div></li><li><span class="step-number" aria-hidden="true">2</span><div><h3>Open both desktop apps</h3><p>Sign in to Discord desktop, enable activity sharing, and open Codex desktop under the same Windows account.</p></div></li><li><span class="step-number" aria-hidden="true">3</span><div><h3>Run Codex Presence</h3><p>Open <code>CodexDiscordPresence.exe</code>, start a Codex task, and wait for the preview to update.</p></div></li><li><span class="step-number" aria-hidden="true">4</span><div><h3>Choose what to show</h3><p>Open the display settings to choose artwork and details. Pause to stop sharing temporarily, or reconnect to Discord when needed.</p></div></li></ol><aside class="requirements" data-spotlight aria-labelledby="requirements-title"><h3 id="requirements-title">System requirements</h3><ul><li>Windows x64</li><li>.NET Framework 4.8</li><li>Codex desktop from the Microsoft Store</li><li>Discord desktop, signed in</li></ul><p>Support is limited to the desktop versions of Codex and Discord.</p><a class="inline-link" href="#download">Go to downloads<svg class="icon"><use href="#i-arrow"/></svg></a></aside></div>
       </section>
 
       <section class="section download-section" id="download" aria-labelledby="download-title">
-        <div class="section-heading download-heading"><div><p class="eyebrow">Bản tải hiện tại</p><h2 id="download-title">Codex Presence cho Windows</h2></div><span class="platform-label">Windows x64</span></div>
-        <div class="download-panel"><div class="release-content"><dl class="release-facts"><div><dt>Bản dựng</dt><dd>20/11/2026</dd></div><div><dt>Định dạng</dt><dd>Portable · EXE trong ZIP</dd></div><div><dt>Dung lượng EXE</dt><dd>20,8 MiB</dd></div><div><dt>Runtime</dt><dd>.NET Framework 4.8</dd></div></dl><div class="actions"><a class="button primary" href="https://github.com/25020616/codex-presence/releases/download/build-2026.11.20/CodexPresence-Windows-x64.zip" download><svg class="icon"><use href="#i-download"/></svg>Tải gói ZIP</a><a class="button secondary" href="https://github.com/25020616/codex-presence/releases/download/build-2026.11.20/CodexDiscordPresence.exe" download>Tải riêng .exe</a></div><p class="note">Bản dựng chưa có chữ ký số nhà phát hành và chưa có số phiên bản ngữ nghĩa riêng.</p></div><div class="integrity"><div class="checksum-heading"><span>SHA-256 · CodexDiscordPresence.exe</span><button class="icon-button copy-checksum" type="button" aria-label="Sao chép SHA-256" title="Sao chép SHA-256"><svg class="icon"><use href="#i-copy"/></svg></button></div><code class="checksum">9AE0AB412A838F771BAB704C7436FE6EE3F7B5346A5AD4778B65EC14372D30FD</code><p class="caption">Dùng để kiểm tra file .exe trong gói tải.</p><div class="supporting-links"><a href="https://github.com/25020616/codex-presence/releases/download/build-2026.11.20/checksums.sha256" download>File checksum<svg class="icon"><use href="#i-external"/></svg></a><a href="https://github.com/25020616/codex-presence/releases/download/build-2026.11.20/ARTWORK-LICENSE.txt">Giấy phép artwork<svg class="icon"><use href="#i-external"/></svg></a></div></div></div>
+        <div class="section-heading download-heading"><div><p class="eyebrow">Latest build</p><h2 id="download-title">Codex Presence for Windows</h2></div><span class="platform-label">Windows x64</span></div>
+        <div class="download-panel"><div class="release-content"><dl class="release-facts"><div><dt>Build</dt><dd>November 20, 2026</dd></div><div><dt>Format</dt><dd>Portable · EXE in ZIP</dd></div><div><dt>EXE size</dt><dd>20.8 MiB</dd></div><div><dt>Runtime</dt><dd>.NET Framework 4.8</dd></div></dl><div class="actions"><a class="button primary" href="https://github.com/25020616/codex-presence/releases/download/build-2026.11.20/CodexPresence-Windows-x64.zip" download><svg class="icon"><use href="#i-download"/></svg>Download ZIP</a><a class="button secondary" href="https://github.com/25020616/codex-presence/releases/download/build-2026.11.20/CodexDiscordPresence.exe" download>Download EXE</a></div><p class="note">This build is unsigned and uses a build date instead of a semantic version number.</p></div><div class="integrity"><div class="checksum-heading"><span>SHA-256 · CodexDiscordPresence.exe</span><button class="icon-button copy-checksum" type="button" aria-label="Copy SHA-256" title="Copy SHA-256"><svg class="icon"><use href="#i-copy"/></svg></button></div><code class="checksum">9AE0AB412A838F771BAB704C7436FE6EE3F7B5346A5AD4778B65EC14372D30FD</code><p class="caption">Use this checksum to verify the EXE inside the ZIP.</p><div class="supporting-links"><a href="https://github.com/25020616/codex-presence/releases/download/build-2026.11.20/checksums.sha256" download>Checksum file<svg class="icon"><use href="#i-external"/></svg></a><a href="https://github.com/25020616/codex-presence/releases/download/build-2026.11.20/ARTWORK-LICENSE.txt">Artwork license<svg class="icon"><use href="#i-external"/></svg></a></div></div></div>
       </section>
 
       <section class="section faq-section" id="faq" aria-labelledby="faq-title">
-        <div class="section-heading"><p class="eyebrow">Trước khi dùng</p><h2 id="faq-title">Một vài điều cần biết.</h2></div>
-        <div class="faq"><details><summary>Ứng dụng chia sẻ những gì?<svg class="icon"><use href="#i-chevron"/></svg></summary><div class="faq-answer"><p>Trạng thái hoạt động, model tùy chọn, số token và thời gian phiên. Prompt, câu trả lời, tên dự án, đường dẫn và lệnh không được đưa vào thẻ Discord.</p></div></details><details><summary>Có cần Discord token hoặc API key?<svg class="icon"><use href="#i-chevron"/></svg></summary><div class="faq-answer"><p>Không. Ứng dụng kết nối với Discord desktop bằng IPC cục bộ. Bạn cần đăng nhập sẵn Discord và bật chia sẻ hoạt động.</p></div></details><details><summary>Vì sao trạng thái chưa cập nhật?<svg class="icon"><use href="#i-chevron"/></svg></summary><div class="faq-answer"><p>Kiểm tra Codex desktop và Discord desktop đang mở, Presence không bị tạm dừng, rồi chọn Kết nối lại Discord. Trạng thái được suy ra từ sự kiện phiên nên có thể chậm và phụ thuộc định dạng log của Codex.</p></div></details><details><summary>Token và cache có ý nghĩa gì?<svg class="icon"><use href="#i-chevron"/></svg></summary><div class="faq-answer"><p>Đó là số liệu từ lượt xử lý được ghi nhận gần nhất, không phải hóa đơn hoặc tổng token cả tài khoản. Xem cách tính trong README trên GitHub.</p></div></details><details><summary>Muốn xem hoặc tự build mã nguồn?<svg class="icon"><use href="#i-chevron"/></svg></summary><div class="faq-answer"><p>Repo có mã nguồn C#, script build và các kiểm tra độc lập. <a href="https://github.com/25020616/codex-presence" target="_blank" rel="noopener">Mở repo codex-presence<svg class="icon"><use href="#i-external"/></svg></a>.</p></div></details></div>
+        <div class="section-heading"><p class="eyebrow">Before you start</p><h2 id="faq-title">Frequently asked questions</h2></div>
+        <div class="faq"><details><summary>What does the app share?<svg class="icon"><use href="#i-chevron"/></svg></summary><div class="faq-answer"><p>The Discord card shares activity status, token counts, and session duration. You can also show the model. Prompts, responses, project names, paths, and commands stay on your device.</p></div></details><details><summary>Do I need a Discord token or API key?<svg class="icon"><use href="#i-chevron"/></svg></summary><div class="faq-answer"><p>The app connects to Discord desktop through local IPC. Sign in to Discord and enable activity sharing to connect.</p></div></details><details><summary>Why hasn't my status updated?<svg class="icon"><use href="#i-chevron"/></svg></summary><div class="faq-answer"><p>Check that Codex desktop and Discord desktop are open and that Presence is running, then reconnect to Discord. The status comes from local session events, so updates can lag and depend on the Codex log format.</p></div></details><details><summary>What do the token counts mean?<svg class="icon"><use href="#i-chevron"/></svg></summary><div class="faq-answer"><p>These figures describe the latest recorded turn. The README on GitHub explains how they are calculated.</p></div></details><details><summary>Can I view or build the source?<svg class="icon"><use href="#i-chevron"/></svg></summary><div class="faq-answer"><p>The repository includes the C# source, build scripts, and standalone checks. <a href="https://github.com/25020616/codex-presence" target="_blank" rel="noopener">Open the Codex Presence repository<svg class="icon"><use href="#i-external"/></svg></a>.</p></div></details></div>
       </section>
 
-      <footer class="footer"><div><span>© <span id="year">2026</span> Nguyễn Gia Huy</span><a href="https://giahuydevtrai.online/">Portfolio Gia Huy<svg class="icon"><use href="#i-external"/></svg></a></div><p>Dự án cá nhân độc lập, không phải ứng dụng chính thức của OpenAI hoặc Discord. Artwork từ SSHdotCodes/codex-rpc theo giấy phép MIT; thông báo giấy phép có trong gói tải và repo. Các nhãn hiệu thuộc chủ sở hữu tương ứng.</p></footer>
+      <footer class="footer"><div><span>© <span id="year">2026</span> Nguyễn Gia Huy</span><a href="https://giahuydevtrai.online/">Gia Huy's portfolio<svg class="icon"><use href="#i-external"/></svg></a></div><p>An independent personal project. Artwork by SSHdotCodes/codex-rpc is licensed under MIT. License notices are included in the download and repository. Trademarks belong to their respective owners.</p></footer>
     </main>
   </div>
 
-  <dialog class="image-dialog" aria-label="Ảnh giao diện Codex Presence phóng lớn"><button class="icon-button close-image" type="button" aria-label="Đóng ảnh"><svg class="icon"><use href="#i-close"/></svg></button><img src="assets/codex-presence.jpg" width="962" height="652" alt="Giao diện đầy đủ Codex Presence"><p>Ảnh chụp thật · Số liệu trong ảnh là ví dụ</p></dialog>
+  <dialog class="image-dialog" aria-label="Enlarged Codex Presence screenshot"><button class="icon-button close-image" type="button" aria-label="Close screenshot"><svg class="icon"><use href="#i-close"/></svg></button><img src="assets/codex-presence.jpg" width="962" height="652" alt="Full Codex Presence window"><p>App screenshot with sample figures</p></dialog>
   <div class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>
